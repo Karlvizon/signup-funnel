@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup Funnel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .funnel {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      width: 350px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input, button, select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background: #4facfe;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00c6fb;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: #4facfe;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="funnel">
+    <div class="progress" id="progress"></div>
+    
+    <!-- Step 1 -->
+    <div class="step active" id="step1">
+      <h2>Step 1: Your Info</h2>
+      <input type="text" id="name" placeholder="Enter your name" required>
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <button onclick="nextStep(1)">Next</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" id="step2">
+      <h2>Step 2: Quick Question</h2>
+      <select id="choice">
+        <option value="">-- Choose one --</option>
+        <option value="Developer">I’m a Developer</option>
+        <option value="Designer">I’m a Designer</option>
+        <option value="Other">Something Else</option>
+      </select>
+      <button onclick="nextStep(2)">Next</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step" id="step3">
+      <h2>🎉 Success!</h2>
+      <p id="summary"></p>
+      <button onclick="restart()">Start Over</button>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+
+    function nextStep(step) {
+      // Validation
+      if (step === 1) {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        if (!name || !email) {
+          alert("Please fill out all fields!");
+          return;
+        }
+      }
+      if (step === 2) {
+        let choice = document.getElementById("choice").value;
+        if (!choice) {
+          alert("Please select an option!");
+          return;
+        }
+      }
+
+      // Hide current step
+      document.getElementById("step" + step).classList.remove("active");
+
+      // Show next step
+      currentStep++;
+      document.getElementById("step" + currentStep).classList.add("active");
+
+      // Progress bar
+      document.getElementById("progress").style.width = ((currentStep-1)/2)*100 + "%";
+
+      // Fill summary
+      if (currentStep === 3) {
+        let name = document.getElementById("name").value;
+        let choice = document.getElementById("choice").value;
+        document.getElementById("summary").innerText = `Thanks ${name}! You selected: ${choice}. We'll be in touch soon.`;
+        document.getElementById("progress").style.width = "100%";
+      }
+    }
+
+    function restart() {
+      currentStep = 1;
+      document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+      document.getElementById("step1").classList.add("active");
+      document.getElementById("progress").style.width = "0%";
+    }
+  </script>
+</body>
+</html>
